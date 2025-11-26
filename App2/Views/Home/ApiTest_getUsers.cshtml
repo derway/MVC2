@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "使用者清單";
+}
+
+<h2>使用者清單</h2>
+<button id="loadBtn">載入使用者</button>
+<ul id="userList"></ul>
+
+@section Scripts {
+    <script>
+        document.getElementById('loadBtn').addEventListener('click', () => {
+            fetch('/api/ApiTest/GetUsers')
+                .then(response => {
+                    if (!response.ok) throw new Error('API 錯誤');
+                    return response.json();
+                })
+                .then(users => {
+                    const list = users.map(u => `<li>${u.name} (${u.email})</li>`).join('');
+                    document.getElementById('userList').innerHTML = list;
+                })
+                .catch(error => {
+                    console.error('載入失敗:', error);
+                    document.getElementById('userList').innerHTML = '<li>載入失敗</li>';
+                });
+        });
+    </script>
+}

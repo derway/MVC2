@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "應用首頁";
+}
+
+<h2>應用首頁</h2>
+
+<p>您已登入帳號：<strong>@ViewBag.Username</strong></p>
+<p>角色：<strong>@ViewBag.Role</strong></p>
+
+<form method="post" action="/api/logout">
+    <button type="submit">登出</button>
+</form>

@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "使用者清單";
+}
+
+<h2>使用者清單</h2>
+<button id="loadBtn">載入使用者</button>
+<ul id="userList"></ul>
+
+<h3>跨層API呼叫流程圖</h3>
+<pre>
+    [前端 UI 元件]
+         ↓
+    [fetch helper 模組（apiHelper.js）]
+         ↓
+    [HTTP Request（含 metadata headers）]
+         ↓
+    [ASP.NET Core Controller（ApiController）]
+         ↓
+    [Service / Repository 層（資料存取）]
+         ↓
+    [回傳 JSON 結果 + metadata]
+         ↓
+    [fetch helper 處理回應]
+         ↓
+    [UI 更新 + trace log]
+</pre>
+
+@section Scripts {
+    <script src="~/js/helpers/apiHelper.js"></script>
+    <script>
+        document.getElementById('loadBtn').addEventListener('click', async () => {
+            try {
+                const { data, metadata } = await apiFetch('/api/apitest');
+                const html = data.map(u => `<li>${u.name} (${u.email})</li>`).join('');
+                document.getElementById('userList').innerHTML = html;
+                console.log('Trace metadata:', metadata);
+            } catch (err) {
+                document.getElementById('userList').innerHTML = `<li>錯誤：${err.message}（TraceId: ${err.traceId}）</li>`;
+            }
+        });
+    </script>
+}

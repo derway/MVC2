@@ -1,0 +1,58 @@
+﻿@model App2.Models.GlobalCache
+@* @model List<App2.Models.Db.DEPARTMENT> *@
+@{
+    ViewData["Title"] = "Partial";
+}
+
+
+<p>Partial View，頁面載入時讀取 GlobalCache</p>
+<div class="col-md-4">
+    <!-- 🔄 選單容器 -->
+    <div id="departmentContainer">
+        <partial name="DepartmentDropdown" model="Model.DEPARTMENTs" />
+    </div>
+</div>
+<!-- 🔘 觸發更新 -->
+<button id="btnUpdateCache" class="btn btn-primary mt-2">click 更新選單(fetch)</button>
+
+
+@section Scripts {
+    <script>
+        function refreshDepartmentDropdown(str) {
+            fetch('/Home/Partial_fetch')
+                .then(response => {
+                    if (!response.ok) throw new Error(`[HTTP ${response.status}] ${response.statusText}`);
+                    return response.text();
+                })
+                .then(html => {
+                    const container = document.getElementById('departmentContainer');
+                    if (container) {
+                        container.innerHTML = html;
+                        console.log(`[Trace] 部門選單已更新 at ${new Date().toISOString()}`, str);
+                    } else {
+                        console.warn('[Warning] 找不到部門容器元素');
+                    }
+                })
+                .catch(error => {
+                    console.error(`[Error] 無法載入部門選單 at ${new Date().toISOString()}`, error, str);
+                    const container = document.getElementById('departmentContainer');
+                    if (container) {
+                        container.innerHTML = '<div class="text-danger">載入失敗，請稍後再試。</div>';
+                    }
+                });
+        }
+
+        // 傳入函式參考
+        document.getElementById('btnUpdateCache').addEventListener('click',
+            () => { refreshDepartmentDropdown('click');
+                    document.getElementById('btnUpdateCache').blur(); // 移除 focus 狀態
+            }
+        );
+
+        // 頁面載入時自動執行，使用 DOMContentLoaded 並包裝函式
+        //document.addEventListener('DOMContentLoaded', () => refreshDepartmentDropdown('init'));
+
+        // setInterval 傳入函式參考
+        setInterval(() => refreshDepartmentDropdown('timer'), 60000);
+    </script>
+}

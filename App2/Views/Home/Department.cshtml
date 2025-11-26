@@ -1,0 +1,63 @@
+﻿@model App2.Models.GlobalCache
+@* @model List<App2.Models.Db.DEPARTMENT> *@
+@{
+    ViewData["Title"] = "DEPARTMENT";
+}
+
+
+<div class="col-md-4">
+    GlobalCache
+    <select name="SelectedDepartment" class="form-select">
+        <option value="" selected disabled>--請選擇--</option>
+        @foreach (var dept in Model.DEPARTMENTs)
+        {
+            <option value="@dept.DEPARTMENT_ID">@dept.DEPARTMENT_NAME</option>
+        }
+    </select>
+</div>
+
+
+<hr />
+
+<div class="col-md-4">
+    Partial View，頁面載入時更新，定時更新(60秒)
+    <!-- 🔄 選單容器 -->
+    <div id="departmentContainer">
+        <partial name="DepartmentDropdown" model="new List<App2.Models.Db.DEPARTMENT>()" />
+    </div>
+    <!-- 🔘 觸發更新 -->
+    <button id="btnUpdateCache" class="btn btn-primary mt-2">更新 Partial View</button>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        function refreshDepartmentDropdown() {
+            fetch('/Home/GetDepartmentDropdown') 
+                .then(response => {
+                    if (!response.ok) throw new Error(`[HTTP ${response.status}] ${response.statusText}`);
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('departmentContainer').innerHTML = html;
+                    // console.log('[Trace] 選單已更新');
+                    console.log(`[Trace] 部門選單已更新 at ${new Date().toISOString()}`);
+                })
+                .catch(error => {
+                    // console.error('[Error] 無法載入選單', error);
+                    console.error(`[Error]無法載入部門選單 at ${new Date().toISOString()}`, error);
+                    document.getElementById('departmentContainer').innerHTML =
+                        '<div class="text-danger">載入失敗，請稍後再試。</div>';
+                });
+        }
+
+        document.getElementById('btnUpdateCache').addEventListener('click', refreshDepartmentDropdown);
+
+        // 頁面載入時自動載入一次
+        document.addEventListener('DOMContentLoaded', refreshDepartmentDropdown);
+
+        // ✅ 定時觸發更新（60000 => 每 60 秒）
+        setInterval(refreshDepartmentDropdown, 60000);
+    </script>
+}

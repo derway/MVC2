@@ -1,0 +1,54 @@
+﻿@model App2.Models.ViewModels.OptionViewModel
+@{
+    ;
+}
+<p>選單範例：新增選項，送出後，選項內容即時更新、維持選擇的項目、清除新增欄位。</p>
+
+
+<form id="optionForm" asp-action="Option" method="post">
+    <div>
+        <label>選擇 A：</label>
+        <select asp-for="SelectedOptionA" asp-items="Model.OptionsA"></select>
+    </div>
+    <div>
+        <label>新增或更新 A 選項：</label>
+        <input id="NewOptionAValue" asp-for="NewOptionAValue" placeholder="Value" />
+        <input id="NewOptionAText" asp-for="NewOptionAText" placeholder="Text" />
+    </div>
+
+    <div>
+        <label>選擇 B：</label>
+        <select asp-for="SelectedOptionB" asp-items="Model.OptionsB"></select>
+    </div>
+    <div>
+        <label>新增或更新 B 選項：</label>
+        <input id="NewOptionBValue" asp-for="NewOptionBValue" placeholder="Value" />
+        <input id="NewOptionBText" asp-for="NewOptionBText" placeholder="Text" />
+    </div>
+
+    <button id="btn" type="submit">送出</button>
+</form>
+
+<div>
+    <hr />
+    <p>檢查 輸入的 model 和 靜態的 Model</p>
+    <p>Model.NewOptionAValue = @Model.NewOptionAValue</p>
+    <p>Model.NewOptionAText = @Model.NewOptionAText</p>
+    <p>ModelState["NewOptionAValue"]?.AttemptedValue = @ViewData.ModelState["NewOptionAValue"]?.AttemptedValue</p>
+    <p>ModelState["NewOptionAText"]?.AttemptedValue = @ViewData.ModelState["NewOptionAText"]?.AttemptedValue</p>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SelectedOptionA) || !string.IsNullOrEmpty(Model.SelectedOptionB))
+{
+    <hr />
+    <h3>你選擇了：</h3>
+    <p>A：@Model.SelectedOptionA（@Model.SelectedOptionAText）</p>
+    <p>B：@Model.SelectedOptionB（@Model.SelectedOptionBText）</p>
+}
+else
+{
+    <p>Model IsNullOrEmpty</p>
+    
+}
+
+<p id="time">@TempData["time"]</p>

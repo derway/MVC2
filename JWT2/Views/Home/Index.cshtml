@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "首頁";
+}
+
+<h2>首頁</h2>
+
+@if ( User.Identity!.IsAuthenticated)
+{
+    <p>您已登入帳號：<strong>@ViewBag.Username</strong></p>
+    <p>角色：<strong>@ViewBag.Role</strong></p>
+
+    <!-- 登出按鈕，呼叫 /api/logout -->
+    <form method="post" action="/api/logout">
+        <button type="submit">登出</button>
+    </form>
+}
+else
+{
+    <p>您尚未登入</p>
+
+    <!-- 登入按鈕，導向登入頁 -->
+    <a href="/Account/Login">
+        <button type="button">登入</button>
+    </a>
+}

@@ -1,0 +1,89 @@
+﻿@{
+    var tableNames = ViewData["TableNames"] as List<string>;
+    var selectedTable = ViewData["SelectedTable"] as string;
+    var tableData = ViewData["TableData"] as List<Dictionary<string, object>>;
+}
+<style>
+    tr.table-active {
+        background-color: #dbeafe !important;
+    }
+
+    thead.sticky-header th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa; /* 必須設定背景色，避免透明導致重疊 */
+        z-index: 2;
+        margin: 0;
+        padding-top: 0;
+    }
+</style>
+
+
+<h3>資料表檢視器</h3>
+
+<form method="get" asp-controller="TableViewer" asp-action="Get_Table">
+    <div class="mb-3">
+        <label for="selectedTable" class="form-label">選擇資料表：</label>
+        <select name="selectedTable" id="selectedTable" class="form-select w-auto" onchange="this.form.submit()">
+            <option value="">請選擇</option>
+            @if (tableNames != null)
+            {
+                @foreach (var name in tableNames)
+                {
+                    <option value="@name" selected="@(name == selectedTable ? "selected" : null)">
+                        @name
+                    </option>
+                }
+            }
+
+        </select>
+    </div>
+</form>
+
+@if (tableData != null && tableData.Any())
+{
+    <h4>資料表：@selectedTable</h4>
+    <div class="table-responsive" style="max-height: 70vh;  overflow-y: auto;">
+        <table class="table table-bordered table-striped">
+            <thead class="table-light sticky-header">
+                <tr>
+                    @foreach (var col in tableData.First().Keys)
+                    {
+                        <th>@col</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in tableData)
+                {
+                    <tr>
+                        @foreach (var val in row.Values)
+                        {
+                            <td>@val</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+     </div>
+}
+else if (!string.IsNullOrEmpty(selectedTable))
+{
+    <div class="alert alert-warning">資料表 <strong>@selectedTable</strong> 無資料或查詢失敗。</div>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const rows = document.querySelectorAll('table tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    // 移除其他列的選取樣式
+                    rows.forEach(r => r.classList.remove('table-active'));
+                    // 加上目前列的樣式
+                    row.classList.add('table-active');
+                });
+            });
+        });
+    </script>
+}

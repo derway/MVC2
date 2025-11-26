@@ -1,0 +1,9 @@
+﻿@model List<App2.Models.Db.DEPARTMENT>
+
+<select id="departmentSelect" name="SelectedDepartment" class="form-select">
+    <option value="" selected disabled>--請選擇部門--</option>
+    @foreach (var dept in Model)
+    {
+        <option value="@dept.DEPARTMENT_ID">@dept.DEPARTMENT_NAME</option>
+    }
+</select>

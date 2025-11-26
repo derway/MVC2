@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace App2.Models.Db;
+
+public partial class CHANGE_RECORD
+{
+    public int CHANGE_RECORD_ID { get; set; }
+
+    public string CHANGE_RECORD_NO { get; set; } = null!;
+
+    public int CID { get; set; }
+
+    public DateTime CHANGE_DATE { get; set; }
+
+    public string CHANGE_REASON { get; set; } = null!;
+
+    public string STORE_FROM { get; set; } = null!;
+
+    public string STORE_TO { get; set; } = null!;
+
+    public DateTime CREATEDDATE { get; set; }
+
+    public string CREATEDUSER { get; set; } = null!;
+
+    public string CREATEDIP { get; set; } = null!;
+
+    public DateTime? UPDATEDDATE { get; set; }
+
+    public string? UPDATEDUSER { get; set; }
+
+    public string? UPDATEDIP { get; set; }
+}

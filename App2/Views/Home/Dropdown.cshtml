@@ -1,0 +1,51 @@
+﻿@model App2.Models.ViewModels.DropdownViewModel
+
+<p>下拉選單範例：新增選項，送出後，選項及時更新、維持選擇的項目、清除新增的文字、。</p>
+
+<form asp-action="Dropdown" method="post">
+    <div>
+        <label>選擇 A：</label>
+        <select asp-for="SelectedOptionA" asp-items="Model.OptionsA"></select>
+    </div>
+    <div>
+        <label>新增或更新 A 選項：</label>
+        <input asp-for="NewOptionA" />
+    </div>
+
+    <div>
+        <label>選擇 B：</label>
+        <select asp-for="SelectedOptionB" asp-items="Model.OptionsB"></select>
+    </div>
+    <div>
+        <label>新增或更新 B 選項：</label>
+        <input asp-for="NewOptionB" />
+    </div>
+
+    <button type="submit">送出</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SelectedOptionA) || !string.IsNullOrEmpty(Model.SelectedOptionB))
+{
+    <hr />
+    <p>你選擇了：(來自前端 Model select value)</p>
+    <p>A：@Model.SelectedOptionA</p>
+    <p>B：@Model.SelectedOptionB</p>
+
+}
+@if (!string.IsNullOrEmpty(Model.SelectedOptionA) || !string.IsNullOrEmpty(Model.SelectedOptionB))
+{
+    var selectedTextA = Model.OptionsA.FirstOrDefault(x => x.Value == Model.SelectedOptionA)?.Text ?? "(未選擇)";
+    var selectedTextB = Model.OptionsB.FirstOrDefault(x => x.Value == Model.SelectedOptionB)?.Text ?? "(未選擇)";
+
+    <hr />
+    <p>你選擇了：(Text 來自前端 Model select value 比對 Text )</p>
+    <p>A：@Model.SelectedOptionA（@selectedTextA）</p>
+    <p>B：@Model.SelectedOptionB（@selectedTextB）</p>
+}
+@if (!string.IsNullOrEmpty(Model.SelectedOptionA) || !string.IsNullOrEmpty(Model.SelectedOptionB))
+{
+    <hr />
+    <p>你選擇了：(Text 來自 DropdownViewModel)</p>
+    <p>A：@Model.SelectedOptionA（@Model.SelectedOptionAText）</p>
+    <p>B：@Model.SelectedOptionB（@Model.SelectedOptionBText）</p>
+}

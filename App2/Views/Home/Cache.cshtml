@@ -1,0 +1,83 @@
+﻿@model App2.Models.GlobalCache
+
+
+<div>
+    DEPARTMENT_NAME
+    <select name="SelectedDepartment" class="form-select">
+        <option value="" selected disabled>--請選擇--</option>
+        @foreach (var str in Model.DEPARTMENTs)
+        {
+            <option value="@str.DEPARTMENT_ID">@str.DEPARTMENT_NAME</option>
+        }
+    </select>
+    CATEGORY_NAME
+    <select name="SelectedCategory" class="form-select">
+        <option value="" selected disabled>--請選擇--</option>
+        @foreach (var str in Model.CATEGORYs)
+        {
+            <option value="@str.CATEGORY_ID">@str.CATEGORY_NAME</option>
+        }
+    </select>
+    INVENTORY_METHOD
+    <select name="Selected_INVENTORY_METHOD" class="form-select">
+        <option value="" selected disabled>--請選擇--</option>
+        @foreach (var str in Model.INVENTORY_METHODs)
+        {
+            <option value="@str.INVENTORY_METHOD_ID">@str.INVENTORY_METHOD_NAME</option>
+        }
+    </select>
+    STORE_CURRENT_TYPE
+    <select name="Selected_STORE_CURRENT_TYPE" class="form-select">
+        <option value="" selected disabled>--請選擇--</option>
+        @foreach (var str in Model.STORE_CURRENT_TYPEs)
+        {
+            <option value="@str.STORE_CURRENT_TYPE_ID">@str.STORE_CURRENT_TYPE_NAME</option>
+        }
+    </select>
+    STORE_LOCATION_TYPE
+    <select name="Selected_STORE_LOCATION_TYPE" class="form-select">
+        <option value="" selected disabled>--請選擇--</option>
+        @foreach (var str in Model.STORE_LOCATION_TYPEs)
+        {
+            <option value="@str.STORE_LOCATION_TYPE_ID">@str.STORE_LOCATION_TYPE_NAME</option>
+        }
+    </select>
+</div>
+<p>
+    <form asp-action="UpdateCache" method="post">
+        <button type="submit" class="btn btn-primary">Action 更新快取，重新載入網頁</button>
+    </form>
+</p>
+<form>
+    <button id="btnUpdateCache" class="btn btn-primary">AJAX 更新快取，重新載入網頁</button>
+</form>
+    <p id="cacheStatus" class="mt-2 text-success"></p>
+<p>@ViewData["Updated"]</p>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $("#btnUpdateCache").click(function () {
+
+            $.ajax({
+                url: "/Home/UpdateCache_AJAX", 
+                type: "POST",
+                success: function (response) {
+                    if (response.success) {
+                        console.log('success');
+                        $("#cacheStatus").html(
+                            `✅ ${response.message} at ${response.updatedAt}`
+                        );
+                    } else {
+                        console.log('not success');
+                        $("#cacheStatus").html("❌ 更新失敗");
+                    }
+                },
+                error: function () {
+                        console.log('error');
+                    $("#cacheStatus").html("❌ AJAX 錯誤");
+                }
+            });
+        });
+    </script>
+}

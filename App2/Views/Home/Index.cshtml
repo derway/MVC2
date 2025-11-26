@@ -1,0 +1,40 @@
+﻿@model List<App2.Models.Db.DEPARTMENT>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@* 
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> 
+*@
+
+<p>
+    Read DB: 
+    <a asp-action="Users_LINQ">Users_LINQ</a> /
+    <a asp-action="UserDapper">UserDapper</a> / 
+    <a asp-action="UserAdoNet">UserAdoNet</a> / 
+    <a asp-action="UserRawSql">UserRawSql</a> / 
+</p>
+<p>
+    Select Input:
+    <a asp-action="Dropdown">List SelectListItem</a> /
+    <a asp-action="Option">Dictionary Option</a> /
+</p>
+<p>
+    API:(JSON)
+    <a href="https://localhost:7000/api/apitest" target="_blank">Default</a> /
+    <a href="https://localhost:7000/api/apitest/GetUsers" target="_blank">GetUsers</a> /
+    API:(WEB)
+    <a asp-controller="home" asp-action="apitest">apitest</a> /
+    <a asp-controller="home" asp-action="apitest_getUsers">apitest_getUsers</a> /
+    <a asp-controller="home" asp-action="apiHelper">apiHelper</a> /
+</p>
+<p>
+    <a asp-action="GetReport">GetReport</a> /
+    <a asp-action="Partial">Partial</a> /
+    <a asp-action="Cache">Cache</a> /
+    <a asp-controller="TableViewer" asp-action="Get_Table">Table</a> /
+    <a asp-controller="home" asp-action="ES6_ES11">ES6~ES11</a> /
+</p>

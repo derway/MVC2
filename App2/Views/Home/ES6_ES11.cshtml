@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "ES6~ES11 使用範例";
+    //Layout = null; // 若你有 _Layout.cshtml，可移除此行
+}
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+</head>
+<body>
+    <h2>ES6~ES11 使用範例</h2>
+    <button id="runBtn">執行JS</button>
+    <pre id="output"></pre>
+
+    <!-- ✅ 使用 type="module" 載入 ES6 模組 -->
+    <script type="module">
+        import { processUsers } from '/js/helpers/userProcessor.js';
+
+        const users = [
+            { id: 1, name: 'Alice', roles: ['admin'] },
+            { id: 2, name: 'Bob', roles: ['user'] },
+            { id: 3, name: null, roles: [] },
+        ];
+
+        document.getElementById('runBtn').addEventListener('click', async () => {
+            try {
+                const result = await processUsers(users);
+                console.table(result);
+                document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+            } catch (err) {
+                document.getElementById('output').textContent = `錯誤：${err.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

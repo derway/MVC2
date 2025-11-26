@@ -1,0 +1,31 @@
+﻿@model App2.Models.ViewModels.UserViewModel
+
+@{
+    ViewData["Title"] = "使用者清單";
+}
+
+<h3>使用者清單</h3>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>使用者 ID</th>
+            <th>姓名</th>
+            <th>Email</th>
+            <th>狀態</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.USER_ID</td>
+                <td>@user.NAME</td>
+                <td>@user.EMAIL</td>
+                <td>@(user.STATUS==1 ? "啟用" : "停用")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* Source: USER_INFOs via MvcDbContext *@

@@ -1,0 +1,39 @@
+﻿@{
+    var rows = (List<IDictionary<string, object>>)ViewBag.Report;
+    var columns = rows.Any() ? rows.First().Keys.ToList() : new List<string>();
+}
+
+<div class="text-start">
+    <h1 class="display-4">Report</h1>
+</div>
+
+@if (!rows.Any())
+{
+    <p>⚠️ 沒有資料</p>
+
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                @foreach (var col in columns)
+                {
+                    <th>@col</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in rows)
+            {
+                <tr>
+                    @foreach (var col in columns)
+                    {
+                        <td>@row[col]</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+    
+}
